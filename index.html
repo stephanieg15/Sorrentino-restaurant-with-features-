@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sorrentino's Italian Restaurant - Authentic Italian cuisine in Loma Linda. Family recipes since 1985. Pizza, pasta, subs, and more.">
+    <title>Sorrentino's Italian Restaurant - Stephanie Gutierrez - Student #789713</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/WebsiteStyle.css') }}">
+
+    <!-- Student Info Header -->
+    <div class="student-header">
+        <div class="container">
+            <h1>Stephanie Gutierrez - Student #789713</h1>
+        </div>
+    </div>
+</head>
+<body>
+
+    <!-- Login/Register Modal -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeAuthModal()">&times;</span>
+            <div class="auth-forms">
+                <div class="auth-form active" id="login-form">
+                    <h3>Login to Your Account</h3>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" name="password" required>
+                        </div>
+                        <button type="submit" class="cta-button">Login</button>
+                    </form>
+                    <p>Don't have an account? <a href="#" onclick="showRegisterForm()">Register here</a></p>
+                </div>
+                
+                <div class="auth-form" id="register-form">
+                    <h3>Create New Account</h3>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="register-username">Username</label>
+                            <input type="text" id="register-username" name="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Email</label>
+                            <input type="email" id="register-email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Password</label>
+                            <input type="password" id="register-password" name="password" required>
+                        </div>
+                        <button type="submit" class="cta-button">Register</button>
+                    </form>
+                    <p>Already have an account? <a href="#" onclick="showLoginForm()">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart -->
+    <div id="shopping-cart" class="shopping-cart">
+        <div class="cart-header">
+            <h3>Your Order</h3>
+            <span class="close-cart" onclick="closeCart()">&times;</span>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be populated here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                Total: <span id="cart-total">$0.00</span>
+            </div>
+            <button class="cta-button" onclick="checkout()">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Cart Icon -->
+    <div class="cart-icon" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cart-count">0</span>
+    </div>
+
+    <!-- User Dashboard Modal -->
+    <div id="user-dashboard" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeUserDashboard()">&times;</span>
+            <div id="dashboard-content">
+                <!-- Dashboard content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Promotional Banner -->
+    <section class="promo-banner">
+        <div class="container">
+            <div class="banner-content">
+                <h3>🍕 Weekday Lunch Special! 🍕</h3>
+                <p>Any Pizza + Drink for $15! | Limited Time Offer</p>
+                <div class="countdown" id="countdown">Offer ends in: 02:00:00</div>
+                <button class="cta-button" onclick="scrollToSection('dailyspecial')">View Specials</button>
+            </div>
+        </div>
+    </section>
+
+    <header>
+        <div class="container">
+            <h1>Sorrentino's Italian Restaurant</h1>
+            <h2>Call (909)-799-5508</h2>
+            <p>Pizza * Pasta * Subs * Salads * Calzones * Desserts * Beer & Wine</p>
+            <p>Take Out Available</p>
+            <div class="header-buttons">
+                <button class="cta-button" onclick="scrollToSection('reservation')">Book a Table</button>
+                <button class="cta-button secondary" onclick="scrollToSection('menu-gallery')">View Gallery</button>
+                <button class="cta-button secondary" id="auth-button" onclick="openAuthModal()">Login</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Our Story Section -->
+    <section id="our-story" class="story-section">
+        <div class="container">
+            <h2>Our Story - Family Tradition Since 1985</h2>
+            <div class="story-content">
+                <div class="story-text">
+                    <p>For three generations, the Sorrentino family has been sharing the authentic flavors of Naples right here in Loma Linda. Our recipes come straight from Nonna Maria's kitchen, using only the finest ingredients and traditional techniques passed down through our family.</p>
+                    <p>Every dish tells a story of our heritage - from the slow-simmered marinara sauce to the hand-tossed pizza dough that's been our signature for decades. We believe in food that brings people together, creating memories around the table just like we do in our own home.</p>
+                </div>
+                <div class="story-image">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjVkNmNjIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzMzMyI+RmFtaWx5IFJlc3RhdXJhbnQgSW1hZ2U8L3RleHQ+Cjwvc3ZnPg==" alt="Sorrentino's Family Restaurant">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section id="search-section" class="menu-section">
+        <div class="container">
+            <h2>Search Our Menu</h2>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Search for dishes, ingredients...">
+                <button onclick="searchMenu()" class="cta-button">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+            <div id="search-results" class="search-results"></div>
+        </div>
+    </section>
+
+    <!-- Menu Gallery -->
+    <section id="menu-gallery" class="gallery-section">
+        <div class="container">
+            <h2>Menu Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openLightbox('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmZlYmNiIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzMzMyI+UGl6emEgSW1hZ2U8L3RleHQ+Cjwvc3ZnPg==')">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmZlYmNiIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzMzMyI+UGl6emEgSW1hZ2U8L3RleHQ+Cjwvc3ZnPg==" alt="Gourmet Pizza">
+                    <div class="gallery-overlay">View Pizza</div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZThmNWU4Ii8+CiAgPHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzMzMyI+UGFzdGEgSW1hZ2U8L3RleHQ+Cjwvc3ZnPg==')">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZThmNWU4Ii8+CiAgPHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzMzMyI+UGFzdGEgSW1hZ2U8L3RleHQ+Cjwvc3ZnPg==" alt="Fresh Pasta">
+                    <div class="gallery-overlay">View Pasta</div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmZlYmNiIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzMzMyI+RGVzc2VydCBJbWFnZTwvdGV4dD4KPC9zdmc+')">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmZlYmNiIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzMzMyI+RGVzc2VydCBJbWFnZTwvdGV4dD4KPC9zdmc+')" alt="Italian Desserts">
+                    <div class="gallery-overlay">View Desserts</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <span class="close-btn" onclick="closeLightbox()">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <!-- Ambiance Video -->
+    <section class="video-section">
+        <div class="container">
+            <h2>Experience Sorrentino's</h2>
+            <div class="video-container">
+                <div class="video-placeholder">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiI+UmVzdGF1cmFudCBBbWJpYW5jZSBWaWRlbzwvdGV4dD4KPC9zdmc+" alt="Restaurant ambiance video placeholder">
+                    <div class="play-button">▶</div>
+                </div>
+                <div class="video-overlay">
+                    <p>Warm, inviting atmosphere perfect for family dinners and special occasions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <nav>
+        <div class="container">
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul id="navMenu">
+                <li><a href="#dailyspecial">Daily Specials</a></li>
+                <li><a href="#sharables">Sharables</a></li>
+                <li><a href="#salads">Salads</a></li>
+                <li><a href="#pastabaked">Pasta & Baked</a></li>
+                <li><a href="#house-subs">House Subs</a></li>
+                <li><a href="#gourmet-pizzas">Gourmet Pizzas</a></li>
+                <li><a href="#calzones">Calzones</a></li>
+                <li><a href="#build-your-own-pizza">Build Pizza</a></li>
+                <li><a href="#two-for-one-build-your-own">2-for-1 Deals</a></li>
+                <li><a href="#gluten-free-pizza">Gluten Free</a></li>
+                <li><a href="#desserts">Desserts</a></li>
+                <li id="user-nav-item" style="display: none;">
+                    <a href="#" onclick="showUserDashboard()">My Account</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- Daily Specials Section -->
+       <section id="dailyspecial" class="menu-section">
+           <h2>Daily Specials</h2>
+           <div class="menu-items">
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Bambino Pizza</h3>
+                       <span class="price">$9.99</span>
+                   </div>
+                   <p>Served with a salad, drink, and one complementary topping. Additional toppings are .95 cents each.</p>
+                   <p>Upgrade to potato wedges +$1.00</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(1)">Add to Cart</button>
+               </div>
+           </div>
+       </section>
+
+       <!-- Sharables Section -->
+       <section id="sharables" class="menu-section">
+   <h2>Sharables</h2>
+   <div class="menu-items">
+       <div class="menu-item">
+           <div class="item-header">
+               <h3>Baked Meatballs</h3>
+               <span class="price">$11.99</span>
+           </div>
+           <p>Five oven baked meatballs topped with mozzarella cheese</p>
+           <button class="add-to-cart-btn" onclick="addToCart(2)">Add to Cart</button>
+       </div>
+       <div class="menu-item">
+           <div class="item-header">
+               <h3>Baked Vegan Meatballs</h3>
+               <span class="price">$19.99</span>
+           </div>
+           <p>Five oven baked vegan meatballs topped with mozzarella cheese</p>
+           <button class="add-to-cart-btn" onclick="addToCart(3)">Add to Cart</button>
+       </div>
+       <div class="menu-item">
+           <div class="item-header">
+               <h3>Boneless Wings</h3>
+               <span class="price">Half Pound $10.99 One Pound $14.99</span>
+           </div>
+           <p>Buffalo, Mango Habanero, Lemon Pepper, Garlic Parmesan, and BBQ</p>
+           <button class="add-to-cart-btn" onclick="addToCart(4)">Add to Cart</button>
+       </div>
+       <div class="menu-item">
+           <div class="item-header">
+               <h3>Traditional Wings</h3>
+               <span class="price">6pc $12.99 <br>12pc $19.99</span>
+           </div>
+           <p>Buffalo, Mango Habanero, Lemon Pepper, Garlic Parmesan, and BBQ</p>
+           <button class="add-to-cart-btn" onclick="addToCart(5)">Add to Cart</button>
+       </div>
+       <div class="menu-item">
+           <div class="item-header">
+               <h3>Loaded Potato Wedges</h3>
+               <span class="price">$14.99</span>
+           </div>
+           <p>Nacho cheese, bacon bits, and jalapeños</p>
+           <button class="add-to-cart-btn" onclick="addToCart(6)">Add to Cart</button>
+       </div>
+       <div class="menu-item">
+           <div class="item-header">
+               <h3>Potato Wedges</h3>
+               <span class="price">Half Pound $7.99 <br>One Pound $11.99</span>
+           </div>
+           <button class="add-to-cart-btn" onclick="addToCart(7)">Add to Cart</button>
+       </div>
+       <div class="menu-item">
+           <div class="item-header">
+               <h3>Side Sausage or Side Meatball</h3>
+               <span class="price">$4.25</span>
+           </div>
+           <p>2 Meatball or Sausages</p>
+           <button class="add-to-cart-btn" onclick="addToCart(8)">Add to Cart</button>
+       </div>
+       <div class="menu-item">
+           <div class="item-header">
+               <h3>Mozzarella Sticks</h3>
+               <span class="price">4pc $5.00 <br>6pc $7.00</span>
+           </div>
+           <button class="add-to-cart-btn" onclick="addToCart(9)">Add to Cart</button>
+       </div>
+       <div class="menu-item">
+           <div class="item-header">
+               <h3>Breadsticks</h3>
+               <span class="price">4pc $6.99</span>
+           </div>
+           <p>Served with marinara sauce</p>
+           <button class="add-to-cart-btn" onclick="addToCart(10)">Add to Cart</button>
+       </div>
+       <div class="menu-item">
+           <div class="item-header">
+               <h3>Garlic Bread</h3>
+               <span class="price">Half Loaf $2.99 <br>Full Loaf $5.99</span>
+           </div>
+           <button class="add-to-cart-btn" onclick="addToCart(11)">Add to Cart</button>
+       </div>
+       <div class="menu-item">
+           <div class="item-header">
+               <h3>Garlic Cheese Bread</h3>
+               <span class="price">Half Loaf $3.96 <br>Full Loaf $6.99</span>
+           </div>
+           <button class="add-to-cart-btn" onclick="addToCart(12)">Add to Cart</button>
+       </div>
+       <div class="menu-item">
+           <div class="item-header">
+               <h3>Cashew Garlic Cheese Bread</h3>
+               <span class="price">Half Loaf $4.99 <br>Full Loaf $7.99</span>
+           </div>
+           <button class="add-to-cart-btn" onclick="addToCart(13)">Add to Cart</button>
+       </div>
+       <div class="menu-item">
+           <div class="item-header">
+               <h3>Italian Bread</h3>
+               <span class="price">Half Loaf $1.99 <br>Full Loaf $3.99</span>
+           </div>
+           <button class="add-to-cart-btn" onclick="addToCart(14)">Add to Cart</button>
+       </div>
+       <div class="menu-item">
+           <div class="item-header">
+               <h3>Pizza Bread</h3>
+               <span class="price">$7.99</span>
+           </div>
+           <p>Olive oil & butter topped with garlic seasoning with Romano cheese</p>
+           <button class="add-to-cart-btn" onclick="addToCart(15)">Add to Cart</button>
+       </div>
+       <div class="menu-item">
+           <div class="item-header">
+               <h3>Stuffed Bell Pepper</h3>
+               <span class="price">$10.99</span>
+           </div>
+           <p>Ground beef, chopped red onion, squash, tomato, ricotta & Romano cheese</p>
+           <button class="add-to-cart-btn" onclick="addToCart(16)">Add to Cart</button>
+       </div>
+       <div class="menu-item">
+           <div class="item-header">
+               <h3>Pretzel</h3>
+               <span class="price">$8.99</span>
+           </div>
+           <p>With pepperoni & jalapeño - one size</p>
+           <button class="add-to-cart-btn" onclick="addToCart(17)">Add to Cart</button>
+       </div>
+   </div>
+</section>
+
+       <!-- Salad Section-->
+       <section id="salads" class="menu-section">
+           <h2>Salads</h2>
+           <div class="menu-items">
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Dressings</h3>
+                       <span class="price">Add cheese to any salad Med +$1.50 Lg +$2.50</span>
+                   </div>
+                   <p>Ranch, Blue Cheese, Italian, Balsamic, Thousand Island & Caesar</p>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>House Salad</h3>
+                       <span class="price">Dinner $3.50 Personal $5.50 Med $7.99 Large $9.99</span>
+                   </div>
+                   <p>Iceberg lettuce topped with tomato, red onion, cucumber, croutons & carrots</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(18)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Pietro's Antipasto</h3>
+                       <span class="price">Personal $8.50 Med $12.50 Lg $14.50</span>
+                   </div>
+                   <p>Iceberg lettuce with pepperoncinis, olives, tomato, ham, salami, pimentos & mozzarella cheese. Medium & large served with Italian bread.</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(19)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Antipasto Salad</h3>
+                       <span class="price">Personal $7.50 Med $10.50 Lg $13.50</span>
+                   </div>
+                   <p>Iceberg lettuce with pepperoni, ham, onion, mushroom, olive, and tomato</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(20)">Add to Cart</button>
+           </div>
+           <div class="menu-item">
+               <div class="item-header">
+                   <h3>Vegetable Dish</h3>
+                   <span class="price">Med $11.50 Lg $13.50</span>
+               </div>
+               <p>Iceberg lettuce with tomato, mushroom, bell peppers, olives, red onion, and mozzarella cheese</p>
+               <button class="add-to-cart-btn" onclick="addToCart(21)">Add to Cart</button>
+           </div>
+           <div class="menu-item">
+               <div class="item-header">
+                   <h3>Chef Salad</h3>
+                   <span class="price">$12.99</span>
+               </div>
+               <p>Iceberg lettuce with ham, olives, tomato, and mozzarella cheese & egg</p>
+               <button class="add-to-cart-btn" onclick="addToCart(22)">Add to Cart</button>
+           </div>
+           <div class="menu-item">
+               <div class="item-header">
+                   <h3>Chicken Salad</h3>
+                   <span class="price">$13.99</span>
+               </div>
+               <p>Iceberg lettuce mixed with spinach, carrots, cucumber, olives, tomato, and mozzarella cheese</p>
+               <button class="add-to-cart-btn" onclick="addToCart(23)">Add to Cart</button>
+           </div>
+           <div class="menu-item">
+               <div class="item-header">
+                   <h3>Caesar Salad</h3>
+                   <span class="price">Personal $6.99 Med $8.99 Lg $10.99</span>
+               </div>
+               <p>Iceberg lettuce with shaved parmesan and croutons</p>
+               <button class="add-to-cart-btn" onclick="addToCart(24)">Add to Cart</button>
+           </div>
+       </div>
+       </section>
+
+       <!-- Pasta & Baked Dishes -->
+       <section id="pastabaked" class="menu-section">
+           <h2>Pasta & Baked Dishes</h2>
+           <div class="menu-items">
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Pasta & Baked Dishes</h3>
+                   </div>
+                   <p>Served with a salad & your choice of Italian Bread or Garlic Bread. Upgrade to Caesar Salad for $2.75, Antipasto Salad $2.75, and Pietro Antipasto $3.75. Upgrade to Garlic Cheese Bread for $1.75</p>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Your Choice of Pasta With Your Choice of Sauce <br>Pasta Choices:</h3>
+                   </div>
+                   <p>Spaghetti, Fettuccine, and Mostaccioli</p>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Tortellini Alfredo</h3>
+                       <span class="price">A la carte $13.99 Dinner $18.99</span>
+                   </div>
+                   <p>Cheese or Spinach</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(25)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Tortellini Marinara</h3>
+                       <span class="price">A la carte $11.99 Dinner $16.99</span>
+                   </div>
+                   <p>Cheese or Spinach</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(26)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Pesto Pasta</h3>
+                       <span class="price">A la carte $10.99 Dinner $14.99</span>
+                   </div>
+                   <p>Combination of basil leaves, pine nuts, and garlic</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(27)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Chicken Parmigiana</h3>
+                       <span class="price">A la carte $12.99 Dinner $16.99</span>
+                   </div>
+                   <p>Marinara sauce topped with mozzarella cheese baked to perfection and served with spaghetti</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(28)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Fettuccine Alfredo</h3>
+                       <span class="price">A la carte $10.99 Dinner $14.99</span>
+                   </div>
+                   <p>add ons + chicken $4.00, shrimp $5.00, and Broccoli $2.00</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(29)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Spaghetti Marinara</h3>
+                       <span class="price">A la carte $10.99 Dinner $14.99</span>
+                   </div>
+                   <p>Homemade marinara sauce slowly cooked with special spices</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(30)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Cheese Lasagna</h3>
+                       <span class="price">A la carte $10.99 Dinner $14.99</span>
+                   </div>
+                   <p>Layered with ricotta, mozzarella cheese topped with our homemade marinara sauce. add veggies +.99 each</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(31)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Eggplant Parmigiana</h3>
+                       <span class="price">A la carte $11.99 Dinner $15.99</span>
+                   </div>
+                   <p>Lightly fried eggplant topped with marinara sauce served with spaghetti</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(32)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Baked Manicotti</h3>
+                       <span class="price">A la carte $12.99 Dinner $16.99</span>
+                   </div>
+                   <p>Homemade shells stuffed with ricotta cheese and topped with marinara sauce</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(33)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Baked Cannelloni</h3>
+                       <span class="price">A la carte $13.99 Dinner $17.99</span>
+                   </div>
+                   <p>Homemade shells stuffed with ricotta cheese, ground beef, and topped with red & white sauce</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(34)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Oil & Garlic</h3>
+                       <span class="price">A la carte $8.99 Dinner $12.99</span>
+                   </div>
+                   <p>Freshly chopped garlic sautéed in olive oil and topped with parmesan cheese</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(35)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Ravioli's</h3>
+                       <span class="price">A la carte $9.99 Dinner $13.99</span>
+                   </div>
+                   <p>Homemade marinara sauce with meat or cheese ravioli's</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(36)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Baked Ravioli</h3>
+                       <span class="price">A la carte $11.99 Dinner $15.99</span>
+                   </div>
+                   <p>Meat or Cheese</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(37)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Half & Half</h3>
+                       <span class="price">A la carte $10.99 Dinner $14.99</span>
+                   </div>
+                   <p>Spaghetti pasta & ravioli's topped off with our homemade marinara sauce. Meat or Cheese</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(38)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Baked Mostaccioli</h3>
+                       <span class="price">A la carte $9.99 Dinner $12.99</span>
+                   </div>
+                   <button class="add-to-cart-btn" onclick="addToCart(39)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Spaghetti Ricotta</h3>
+                       <span class="price">A la carte $11.99 Dinner $15.99</span>
+                   </div>
+                   <button class="add-to-cart-btn" onclick="addToCart(40)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Creamy Pesto</h3>
+                       <span class="price">A la carte $12.99 Dinner $16.99</span>
+                   </div>
+                   <p>Pesto with Alfredo sauce</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(41)">Add to Cart</button>
+               </div>
+           </div>
+       </section>
+
+       <!-- House Subs -->
+       <section id="house-subs" class="menu-section">
+           <h2>House Subs</h2>
+           <div class="menu-items">
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>House Subs</h3>
+                   </div>
+                   <p>Served with a salad, potato wedges, or chips. Upgrade to an Antipasto Salad for $2.75 or Pietros for $3.75</p>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Buffalo Chicken</h3>
+                       <span class="price">Sm $11.99 Lg $14.99</span>
+                   </div>
+                   <p>Breaded chicken & roast beef marinated with Buffalo sauce, Swiss cheese, mayo, lettuce, and tomato</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(42)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Italian Beef Dip</h3>
+                       <span class="price">Sm $11.99 Lg $14.99</span>
+                   </div>
+                   <p>Italian style roast beef with melted cheese served with Au jus sauce</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(43)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Turkey (Available as a Cold Sub)</h3>
+                       <span class="price">Sm $10.99 Lg $13.99</span>
+                   </div>
+                   <p>Smoked turkey with mozzarella cheese, lettuce, tomato, mustard and mayo</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(44)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Sorrentino (Available as a Cold Sub)</h3>
+                       <span class="price">Sm $11.99 Lg $14.99</span>
+                   </div>
+                   <p>Ham with pepperoni, turkey, tomato, mayo, mustard, and lettuce drizzed with our homemade Italian dressing</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(45)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Ham (Available as a Cold Sub)</h3>
+                       <span class="price">Sm $10.99 Lg $13.99</span>
+                   </div>
+                   <p>Ham with mozzarella cheese, lettuce, tomato, mustard and mayo</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(46)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Hot Pastrami</h3>
+                       <span class="price">Sm $11.99 Lg $14.99</span>
+                   </div>
+                   <p>Premium smoked pastrami with melted mozzarella cheese topped with chopped pickles & mustard</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(47)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Meatball & Cheese</h3>
+                       <span class="price">Sm $10.99 Lg $14.99</span>
+                   </div>
+                   <button class="add-to-cart-btn" onclick="addToCart(48)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Eggplant Sandwich</h3>
+                       <span class="price">Sm $10.99 Lg $14.99</span>
+                   </div>
+                   <button class="add-to-cart-btn" onclick="addToCart(49)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Sausage & Cheese</h3>
+                       <span class="price">Sm $11.99 Lg $14.99</span>
+                   </div>
+                   <button class="add-to-cart-btn" onclick="addToCart(50)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Vegetarian Sub</h3>
+                       <span class="price">Sm $9.99 Lg $12.99</span>
+                   </div>
+                   <p>Marinara sauce with sautéed mushrooms, olives, onions, bell peppers, tomatoes, pineapple & mozzarella cheese</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(51)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Philly Cheesesteak</h3>
+                       <span class="price">$15.99</span>
+                   </div>
+                   <p>Grilled sirloin steak, mozzarella cheese, bell peppers, onions, and mushrooms</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(52)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Chicken Parmigiana</h3>
+                       <span class="price">Sm $12.99 Lg $15.99</span>
+                   </div>
+                   <p>Breaded chicken with melted mozzarella topped with our homemade marinara sauce</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(53)">Add to Cart</button>
+               </div>
+           </div>
+       </section>
+
+       <!-- Gourmet Pizzas -->
+       <section id="gourmet-pizzas" class="menu-section">
+           <h2>Gourmet Pizzas</h2>
+           <div class="menu-items">
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Pastrami Pizza</h3>
+                       <span class="price">Sm $19.24 Med $22.24 Lg $26.24 Giant $29.24</span>
+                   </div>
+                   <p>Pickles, red onions drizzled with light mustard</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(54)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Philly Pizza</h3>
+                       <span class="price">Sm $19.24 Med $22.24 Lg $26.24 Giant $29.24</span>
+                   </div>
+                   <p>Seasoned steak topped off with bell peppers, onions, and mushrooms</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(55)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Isabella's Lemon Chicken Pizza</h3>
+                       <span class="price">Sm $17.24 Med $19.24 Lg $23.24 Giant $26.24</span>
+                   </div>
+                   <p>Chicken marinated in leomon over our white sauce with squash and red onion</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(56)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Pesto Sauce</h3>
+                       <span class="price">Sm $18.24 Med $20.24 Lg $25.24 Giant $28.24</span>
+                   </div>
+                   <p>Artichoke, red onion, olives, ricotta, Romano & mozzarella cheese</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(57)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Vegetable Lovers</h3>
+                       <span class="price">Sm $17.24 Med $19.24 Lg $23.24 Giant $26.24</span>
+                   </div>
+                   <p>Alfredo sauce, mushrooms, olives, artichokes, fresh tomato, and garlic</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(58)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>White Sauce #2</h3>
+                       <span class="price">Sm $17.24 Med $19.24 Lg $35.24 Giant $26.24</span>
+                   </div>
+                   <p>Chicken, garlic, red onion, and Alfredo sauce</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(59)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Taco Pizza</h3>
+                       <span class="price">Sm $18.24 Med $20.24 Lg $24.24 Giant $76.24</span>
+                   </div>
+                   <p>Refried beans, Chorizo, onions, jalapeños topped with Romano cheese, fresh lettuce & tomato. +Add steak, ground beef, chorizo Sm $1.25 Med $2 Lg $2.75 Giant $3.50</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(60)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Extra cheese</h3>
+                       <span class="price">Sm $1.25 Med $2.25 Lg $3.25 Giant $4.25</span>
+                   </div>
+                   <button class="add-to-cart-btn" onclick="addToCart(61)">Add to Cart</button>
+               </div>
+           </div>
+       </section>
+
+       <!-- Calzones -->
+       <section id="calzones" class="menu-section">
+           <h2>Calzones</h2>
+           <div class="menu-items">
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Served with a side of Marinara sauce. Made from scratch & stuffed with mozzarella cheese with</h3>
+                   </div>
+                   <p>(Additional charge for extra toppings) Extra cheese: Sm $1.25 Med $2.25 Lg $3.25 Giant $4.25</p>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Vegetarian Calzone</h3>
+                       <span class="price">Sm $17.99 Med $20.99 Lg $24.99 Giant $27.99</span>
+                   </div>
+                   <p>Mushrooms, olives, bell peppers, tomato, pineapple, cashew, and onions</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(62)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Three Meat Calzone</h3>
+                       <span class="price">Sm $17.99 Med $20.99 Lg $24.99 Giant $27.99</span>
+                   </div>
+                   <p>Choose any 3 meats: Pepperoni, ham, sausage, ground beef, bacon bits, chicken, salami, shrimp, Chorizo, Meatball</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(63)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Two Topping Calzone</h3>
+                       <span class="price">Sm $14.99 Med $17.99 Lg $21.99 Giant $24.99</span>
+                   </div>
+                   <button class="add-to-cart-btn" onclick="addToCart(64)">Add to Cart</button>
+                   </div>
+                   <div class="menu-item">
+                       <div class="item-header">
+                           <h3>Deluxe Calzone</h3>
+                           <span class="price">Sm $17.99 Med $20.99 Lg $24.99 Giant $27.99</span>
+                       </div>
+                       <p>Pepperoni, ham, sausage, onion, mushroom, bell pepper, and olives</p>
+                       <button class="add-to-cart-btn" onclick="addToCart(65)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Pastrami Calzone</h3>
+                       <span class="price">Sm $18.99 Med $21.99 Lg $25.24 Giant $29.24</span>
+                   </div>
+                   <p>Pastrami with drizzled mustard, chopped pickles, and red onion</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(66)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>BBQ Chicken Calzone</h3>
+                       <span class="price">Sm $15.99 Med $18.99 Lg $23.99 Giant $27.99</span>
+                   </div>
+                   <p>Drizzled BBQ sauce with chicken, red onions & garlic</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(67)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Chicken Calzone</h3>
+                       <span class="price">Sm $17.99 Med $20.99 Lg $25.99 Giant $28.99</span>
+                   </div>
+                   <p>Chicken, spinach, ricotta topped with Romano cheese</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(68)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>White Sauce #2 Calzone</h3>
+                       <span class="price">Sm $18.24 Med $21.24 Lg $26.24 Giant $29.24</span>
+                   </div>
+                   <p>Chicken, garlic, & red onions side of homemade Alfredo sauce</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(69)">Add to Cart</button>
+               </div>
+            </div>
+           </section>
+
+       <!-- Build Your Own Pizza -->
+       <section id="build-your-own-pizza" class="menu-section">
+           <h2>Build Your Own Pizza</h2>
+           <div class="menu-items">
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Choose your size:</h3>
+                   </div>
+                   <p>Sm 10" 6 slices Med 12" 8 slices Lg 14" 8 slices Giant 16" 10 slices</p>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Choose Your Crust:</h3>
+                   </div>
+                   <p>Sm $11.99 Med $14.99 Lg $16.99 Giant $18.99</p>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Choose Your Sauce: Sm $11.99 Med $14.99 Lg $16.99 Giant $18.99</h3>
+                   </div>
+                   <p>Red Sauce <br>Pesto or Alfredo Sauce +$2.00</p>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Choose Your Toppings: Per Topping</h3>
+                       <span class="price">Sm $13.99 Med $16.99 Lg $18.99 Giant $20.99</span>
+                   </div>
+                   <p>Regular Toppings: Fresh basil, pepperoni, olive, bell peppers, onion, red onion, mushroom, ground beef, pineapple, jalapeños, spinach, pepperoncinis, chorizo, ricotta, broccoli, tomato, garlic, banana peppers, squash, cilantro(Sm $.99 Med $1.50 Lg $1.75 Giant $2.00)</p>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Special Toppings</h3>
+                       <span class="price">Sm $1.25 Med $1.75 Lg $2.00 Giant $2.50</span>
+                   </div>
+                   <p>Bacon, cashews, ham, artichoke, anchovies, salami, meatball, sausage</p>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Extra Cheese</h3>
+                       <span class="price">Sm $1.25 Med $2.25 Lg $3.25 Giant $4.25</span>
+                   </div>
+                   <button class="add-to-cart-btn" onclick="addToCart(70)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Vegan Cheese</h3>
+                       <span class="price">Sm $2.00 Med $4.00 Lg $5.00 Giant $6.00</span>
+                   </div>
+                   <p>Extra cheese</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(71)">Add to Cart</button>
+               </div>
+           </div>
+       </section>
+
+       <!-- Two For One Build Your Own -->
+       <section id="two-for-one-build-your-own" class="menu-section">
+           <h2>Two For One Build Your Own</h2>
+           <div class="menu-items">
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>When You Buy Two Or More Pizzas Your Order Automatically Qualifies For Our 2-for-1 Special! The Prices Below Reflect The Cost For Two Pizzas.</h3>
+                   </div>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Extra Cheese</h3>
+                       <span class="price">Sm $1.25 Med $2.25 Lg $3.25 Giant $4.25</span>
+                   </div>
+                   <button class="add-to-cart-btn" onclick="addToCart(72)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Cheese Bogo Only</h3>
+                       <span class="price">Sm $16.99 Med $20.99 Lg $24.99 Giant $29.99</span>
+                   </div>
+                   <button class="add-to-cart-btn" onclick="addToCart(73)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Bogo 1 Topping</h3>
+                       <span class="price">Sm $18.99 Med $25.99 Lg $27.99 Giant $31.99</span>
+                   </div>
+                   <button class="add-to-cart-btn" onclick="addToCart(74)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Bogo 2 Topping</h3>
+                       <span class="price">Sm $20.99 Med $27.99 Lg $29.99 Giant $33.99</span>
+                   </div>
+                   <button class="add-to-cart-btn" onclick="addToCart(75)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Bogo 3 Topping</h3>
+                       <span class="price">Sm $22.99 Med $29.99 Lg $31.99 Giant $35.99</span>
+                   </div>
+                   <button class="add-to-cart-btn" onclick="addToCart(76)">Add to Cart</button>
+               </div>
+           </div>
+           </section>
+
+       <!-- Two For One Specialty Pizzas -->
+       <section id="two-for-one-specialty-pizzas" class="menu-section">
+           <h2>Two For One Specialty Pizzas</h2>
+           <div class="menu-items">
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>When You Buy Two Or More Pizzas Your Order Automatically Qualifies For Our 2-for-1 Special! The Prices Below Reflect The Cost For Two Pizzas.</h3>
+                   </div>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                    <h3>Extra Cheese</h3>
+                    <span class="price">Sm $1.25 Med $2.25 Lg $3.25 Giant $4.25</span>
+                   </div>
+                   <button class="add-to-cart-btn" onclick="addToCart(77)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+               <div class="item-header">
+                   <h3>Buffalo Pizza</h3>
+                   <span class="price">Sm $26.99 Med $29.99 Lg $34.99 Giant $39.99</span>
+               </div>
+               <p>Buffalo sauce, chicken, and banana peppers</p>
+               <button class="add-to-cart-btn" onclick="addToCart(78)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+               <div class="item-header">
+                   <h3>Special Cheese</h3>
+                   <span class="price">Sm $26.99 Med $29.99 Lg $34.99 Giant $39.99</span>
+               </div>
+               <p>Wisconsin mozzarella, ricotta & romano cheese</p>
+               <button class="add-to-cart-btn" onclick="addToCart(79)">Add to Cart</button>
+               </div>
+            <div class="menu-item">
+               <div class="item-header">
+                   <h3>White Sauce #1</h3>
+                   <span class="price">Sm $26.99 Med $29.99 Lg $34.99 Giant $39.99</span>
+               </div>
+               <p>White sauce, chicken, jalapeno, and pineapple</p>
+               <button class="add-to-cart-btn" onclick="addToCart(80)">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+               <div class="item-header">
+                   <h3>Margherita</h3>
+                   <span class="price">Sm $26.99 Med $29.99 Lg $34.99 Giant $39.99</span>
+               </div>
+               <p>Red sauce, basil, tomato, banana pepper, & olive oil</p>
+               <button class="add-to-cart-btn" onclick="addToCart(81)">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+               <div class="item-header">
+                   <h3>BBQ Chicken Pizza</h3>
+                   <span class="price">Sm $26.99 Med $29.99 Lg $34.99 Giant $39.99</span>
+               </div>
+               <p>Chicken marinated in BBQ sauce with red onion & garlic topped with cilantro</p>
+               <button class="add-to-cart-btn" onclick="addToCart(82)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+               <div class="item-header">
+                   <h3>Diablo Pizza</h3>
+                   <span class="price">Sm $26.99 Med $29.99 Lg $34.99 Giant $39.99</span>
+               </div>
+               <p>Buffalo sauce, pepperoni, ham, and sausage marinated with chili flakes</p>
+               <button class="add-to-cart-btn" onclick="addToCart(83)">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+               <div class="item-header">
+                   <h3>Chorizo Pizza</h3>
+                   <span class="price">Sm $26.99 Med $29.99 Lg $34.99 Giant $39.99</span>
+               </div>
+               <p>Onion, jalapeño, and fresh tomato</p>
+               <button class="add-to-cart-btn" onclick="addToCart(84)">Add to Cart</button>
+               </div>
+            <div class="menu-item">
+               <div class="item-header">
+                   <h3>Healthy Choice</h3>
+                   <span class="price">Sm $28.99 Med $30.99 Lg $35.99 Giant $41.99</span>
+               </div>
+               <p>Broccoli, spinach, squash, garlic, tomato, light parmesan & mozzarella cheese</p>
+               <button class="add-to-cart-btn" onclick="addToCart(85)">Add to Cart</button>
+            </div>
+               <div class="menu-item">
+               <div class="item-header">
+                   <h3>Sweet & Hot</h3>
+                   <span class="price">Sm $29.99 Med $32.99 Lg $37.99 Giant $42.99</span>
+               </div>
+               <p>Pepperoni, Canadian Bacon, pineapple, jalapeño & cashews</p>
+               <button class="add-to-cart-btn" onclick="addToCart(86)">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+               <div class="item-header">
+                   <h3>Meat Lovers</h3>
+                   <span class="price">Sm $29.99 Med $32.99 Lg $37.99 Giant $42.99</span>
+               </div>
+               <p>Sausage, ground beef, ham, salami, and pepperoni</p>
+               <button class="add-to-cart-btn" onclick="addToCart(87)">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+               <div class="item-header">
+                   <h3>Deluxe</h3>
+                   <span class="price">Sm $29.99 Med $32.99 Lg $37.99 Giant $42.99</span>
+               </div>
+               <p>Pepperoni, Canadian Bacon, sausage, onion, mushroom, bell pepper & olives</p>
+               <button class="add-to-cart-btn" onclick="addToCart(88)">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+               <div class="item-header">
+                   <h3>Vegetarian</h3>
+                   <span class="price">Sm $29.99 Med $32.99 Lg $37.99 Giant $42.99</span>
+               </div>
+               <p>Mushrooms, olives, bell peppers, tomatoes, pineapple, cashews & red onion</p>
+               <button class="add-to-cart-btn" onclick="addToCart(89)">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+               <div class="item-header">
+                   <h3>Special Vegetarian</h3>
+                   <span class="price">Sm $31.99 Med $34.99 Lg $39.99 Giant $44.99</span>
+               </div>
+               <p>Mushrooms, olives, bell peppers, tomatoes, pineapple, cashews, onions, spinach & garlic</p>
+               <button class="add-to-cart-btn" onclick="addToCart(90)">Add to Cart</button>
+           </div>
+       </div>
+       </section>
+
+       <!-- Gluten Free Pizza -->
+       <section id="gluten-free-pizza" class="menu-section">
+           <h2>Gluten Free Pizza</h2>
+           <div class="menu-items">
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Gluten Free (Cauliflower Crust)</h3>
+                       <span class="price">$12.99</span>
+                   </div>
+                   <p>Regular toppings $1.00 <br>Pepperoni, olives, bell peppers, onions, mushrooms, pineapple, jalapeños, spinach, pepperoncinis, ricotta cheese, broccoli, tomato, garlic, banana peppers, basil, and ground beef<br> Specialty toppings $1.25 <br> Cashews, ham, artichokes, anchovies, salami, meatball, sausage, bacon, and chorizo <br>Gourmet toppings $1.50 <br> Chicken and shrimp</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(91)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Gluten Free Vegetarian</h3>
+                       <span class="price">$16.99</span>
+                   </div>
+                   <button class="add-to-cart-btn" onclick="addToCart(92)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Gluten Free Deluxe</h3>
+                       <span class="price">$16.99</span>
+                   </div>
+                   <button class="add-to-cart-btn" onclick="addToCart(93)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Vegan Cheese</h3>
+                       <span class="price">$4.00</span>
+                   </div>
+                   <button class="add-to-cart-btn" onclick="addToCart(94)">Add to Cart</button>
+               </div>
+           </div>
+       </section>
+
+       <!-- Desserts -->
+       <section id="desserts" class="menu-section">
+           <h2>Desserts</h2>
+           <div class="menu-items">
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Tiramisu</h3>
+                       <span class="price">$8.31</span>
+                   </div>
+                   <button class="add-to-cart-btn" onclick="addToCart(95)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Pizza Cookie</h3>
+                       <span class="price">$8.99</span>
+                   </div>
+                   <p>Served with vanilla ice cream</p>
+                   <button class="add-to-cart-btn" onclick="addToCart(96)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Strawberry Cheesecake</h3>
+                       <span class="price">$5.19</span>
+                   </div>
+                   <button class="add-to-cart-btn" onclick="addToCart(97)">Add to Cart</button>
+               </div>
+               <div class="menu-item">
+                   <div class="item-header">
+                       <h3>Cinnamon Rolls</h3>
+                       <span class="price">$6.23</span>
+                   </div>
+                   <button class="add-to-cart-btn" onclick="addToCart(98)">Add to Cart</button>
+               </div>
+           </div>
+       </section>
+
+        <!-- Online Reservation System -->
+        <section id="reservation" class="reservation-section">
+            <h2>Make a Reservation</h2>
+            <form id="reservation-form" class="reservation-form">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="date">Date *</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="time">Time *</label>
+                    <input type="time" id="time" name="time" required>
+                </div>
+                <div class="form-group">
+                    <label for="guests">Number of Guests *</label>
+                    <select id="guests" name="guests" required>
+                        <option value="">Select...</option>
+                        <option value="1">1 Person</option>
+                        <option value="2">2 People</option>
+                        <option value="3">3 People</option>
+                        <option value="4">4 People</option>
+                        <option value="5">5 People</option>
+                        <option value="6">6 People</option>
+                        <option value="7">7+ People</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="special-requests">Special Requests</label>
+                    <textarea id="special-requests" name="special-requests" rows="3"></textarea>
+                </div>
+                <button type="submit" class="cta-button">Book Table</button>
+            </form>
+            
+            <!-- Reservation History (for logged-in users) -->
+            <div id="reservation-history" class="reservation-history" style="display: none;">
+                <h3>Your Reservation History</h3>
+                <div id="reservation-list"></div>
+            </div>
+        </section>
+
+        <!-- Contact Form -->
+        <section id="contact" class="contact-section">
+            <h2>Contact Us</h2>
+            <form id="contact-form" class="contact-form">
+                <div class="form-group">
+                    <label for="contact-name">Name *</label>
+                    <input type="text" id="contact-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact-email">Email *</label>
+                    <input type="email" id="contact-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact-phone">Phone</label>
+                    <input type="tel" id="contact-phone" name="phone">
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject *</label>
+                    <select id="subject" name="subject" required>
+                        <option value="">Select...</option>
+                        <option value="general">General Inquiry</option>
+                        <option value="catering">Catering</option>
+                        <option value="feedback">Feedback</option>
+                        <option value="complaint">Complaint</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="cta-button">Send Message</button>
+            </form>
+        </section>
+
+        <!-- Customer Testimonials -->
+        <section class="testimonials-section">
+            <h2>What Our Customers Say</h2>
+            <div class="testimonials-slider">
+                <div class="testimonial active">
+                    <div class="stars">★★★★★</div>
+                    <p>"The best carbonara in the city! Authentic Italian flavors that remind me of my grandmother's cooking."</p>
+                    <div class="customer">- Maria L.</div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">★★★★★</div>
+                    <p>"We've been coming here for years. The family atmosphere and consistent quality keep us coming back."</p>
+                    <div class="customer">- Robert K.</div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">★★★★☆</div>
+                    <p>"Excellent gluten-free options! My daughter has celiac and we can finally enjoy pizza as a family."</p>
+                    <div class="customer">- Sarah M.</div>
+                </div>
+            </div>
+            <div class="testimonial-nav">
+                <button class="nav-btn" onclick="prevTestimonial()">❮</button>
+                <button class="nav-btn" onclick="nextTestimonial()">❯</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>Visit Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 25655 Redlands Blvd., Ste. G, Loma Linda, CA 92350</p>
+                    <p><i class="fas fa-phone"></i> (909) 799-5508</p>
+                    <p><i class="fas fa-envelope"></i> info@sorrentinos.com</p>
+                    
+                    <!-- Download Menu -->
+                    <div class="download-menu">
+                        <a href="#" class="download-btn" onclick="downloadMenu()">
+                            <i class="fas fa-download"></i> Download Full Menu (PDF)
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-hours">
+                    <h3>Hours</h3>
+                    <p>Mon-Wed: 11am-8pm</p>
+                    <p>Thur-Fri: 11am-9pm</p>
+                    <p>Saturday: 12pm-9pm</p>
+                    <p>Sunday: 12pm-8pm</p>
+                </div>
+                
+                <div class="footer-map">
+                    <h3>Find Us</h3>
+                    <div class="map-placeholder">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZWVlIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiI+R29vZ2xlIE1hcHMgRW1iZWQ8L3RleHQ+Cjwvc3ZnPg==" alt="Map Location">
+                        <a href="#" class="directions-btn">Get Directions</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-yelp"></i></a>
+                <a href="#"><i class="fab fa-tripadvisor"></i></a>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 Sorrentino's Italian Restaurant. Family Tradition Since 1985.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/Extras.js') }}"></script>
+</body>
+</html>
